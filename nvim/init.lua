@@ -797,10 +797,10 @@ vim.g.vim_dadbod_completion_force_context = 1
 -- Don't unload buffers when switching (preserves undo history):
 vim.o.hidden = true
 
--- Make vim wait less time for <Esc> codes.
-vim.o.ttimeoutlen=-1
--- Seems to be required to fix neovim?
-vim.o.ttimeout = false
+-- -- Make vim wait less time for <Esc> codes.
+-- vim.o.ttimeoutlen=-1
+-- -- Seems to be required to fix neovim?
+-- vim.o.ttimeout = false
 
 -- Whitespace stuff
 vim.o.wrap = false
