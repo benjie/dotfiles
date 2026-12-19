@@ -189,48 +189,6 @@ require('lazy').setup({
   'onsails/lspkind.nvim',
 
   {
-    -- ACCEPT IS <leader>p
-    "zbirenbaum/copilot.lua",
-    dependencies = {
-      "copilotlsp-nvim/copilot-lsp", -- (optional) for NES functionality
-      init = function()
-        vim.g.copilot_nes_debounce = 500
-      end,
-    },
-    cmd = "Copilot",
-    event = "InsertEnter",
-    config = function()
-      require("copilot").setup({
-        suggestion = { enabled = true },
-        panel = { enabled = true },
-        filetypes = {
-          markdown = true,
-          mdx = true,
-          javascript = true,
-          typescript = true,
-          ["*"] = false,
-        },
-        nes = {
-          enabled = true,
-          auto_trigger = true,
-          keymap = {
-            accept_and_goto = "<leader>p",
-            accept = false,
-            dismiss = "<Esc>",
-          },
-        },
-      })
-    end,
-  },
-
-  {
-    "zbirenbaum/copilot-cmp",
-    dependencies = { "zbirenbaum/copilot.lua" },
-    config = function ()
-      require("copilot_cmp").setup()
-    end
-  },
-  {
     'sbdchd/neoformat',
     dependencies = { 'benjie/local-npm-bin.vim' },
     config = function ()
@@ -691,7 +649,6 @@ cmp.setup {
     end, { 'i', 's' }),
   },
   sources = cmp.config.sources({
-    { name = 'copilot' },
     { name = 'nvim_lsp' },
     { name = 'luasnip' },
   }, {
@@ -700,14 +657,6 @@ cmp.setup {
   formatting = {
   }
 }
-
-cmp.event:on("menu_opened", function()
-  vim.b.copilot_suggestion_hidden = true
-end)
-
-cmp.event:on("menu_closed", function()
-  vim.b.copilot_suggestion_hidden = false
-end)
 
 -- vim.lsp.set_log_level("debug")
 
@@ -937,10 +886,6 @@ vim.keymap.set("n", "<leader>rs", function()
   vim.lsp.stop_client(vim.lsp.get_active_clients())
   vim.api.nvim_command("e!")
 end, {desc = "[R]e[S]tart LSP"})
-
--- vim.keymap.set("i", "<C-X>c", 'copilot#Accept("<CR>")',
---   {expr=true, silent=true, desc = "[X]omplete [C]opilot"})
--- vim.g.copilot_no_tab_map = true
 
 --[[ Generate a uuid and place it at current cursor position --]]
 local insert_uuid = function()
