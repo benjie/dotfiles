@@ -67,6 +67,30 @@ alias feature_flag_changes='git diff "master@{8 days ago}..master" config/defaul
 alias lsofgroup="lsof  | awk '{print \$1}' | sort | uniq -c | sort -n"
 alias psqll="psql -Xv ON_ERROR_STOP=1 -v VERBOSITY=verbose"
 
+# After using `git pr 123` to clone down PR 123, use `gppr` to push the local changes to that remote branch
+gppr() {
+  local branch pr repo info url ref
+
+  branch="$(git branch --show-current)"
+  if [[ ! "$branch" =~ ^pr-([0-9]+)$ ]]; then
+    echo "Expected branch name pr-<PR number>" >&2
+    return 1
+  fi
+  pr=${BASH_REMATCH[1]} # extract the PR number from above regex
+
+  repo=$(git remote get-url origin) || return 1
+  repo=${repo#*github.com}
+  repo=${repo#[:/]}
+  repo=${repo%.git}
+
+  info=$(curl -fsSL "https://api.github.com/repos/$repo/pulls/$pr") || return 1
+  url=$(jq -er '.head.repo.ssh_url' <<< "$info") || return 1
+  ref=$(jq -er '.head.ref' <<< "$info") || return 1
+
+  echo "Pushing PR #$pr to $url ($ref)"
+  git push "$url" "HEAD:refs/heads/$ref" "$@"
+}
+
 # https://www.npmjs.com/package/git-delete-squashed
 #alias git-delete-squashed='git checkout -q master && git for-each-ref refs/heads/ "--format=%(refname:short)" | while read branch; do mergeBase=$(git merge-base master $branch) && [[ $(git cherry master $(git commit-tree $(git rev-parse $branch^{tree}) -p $mergeBase -m _)) == "-"* ]] && git branch -D $branch; done'
 # Use `git tidyup` instead

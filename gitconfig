@@ -31,6 +31,7 @@
   ci = commit
   st = status
   br = branch
+  pr = "!f() { git fetch origin \"pull/$1/head:pr-$1\" && git switch \"pr-$1\"; }; f"
   hist = log --pretty=format:\"%h %ad | %s%d [%an]\" --graph --date=short
   type = cat-file -t
   dump = cat-file -p
